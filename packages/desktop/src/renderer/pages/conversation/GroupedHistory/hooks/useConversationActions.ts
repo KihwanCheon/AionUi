@@ -17,6 +17,11 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { isConversationPinned } from '../utils/groupingHelpers';
+import {
+  findMnpPrimaryConversations,
+  showMnpPrimaryArchiveBlocked,
+  showMnpPrimaryArchiveSkipped,
+} from './conversationActions/mnpPrimaryArchiveGuard';
 import { useConversationCopyActions } from './conversationActions/useConversationCopyActions';
 import { useConversationPermanentDelete } from './conversationActions/useConversationPermanentDelete';
 
@@ -128,16 +133,21 @@ export const useConversationActions = ({
         // refresh clears the selection's rows and the archive page picks them up.
         const selectedIds = Array.from(selectedConversationIds);
         try {
+          // Fork: an MnP card's primary conversation stays until MnP hands the card over.
+          const skipped = await findMnpPrimaryConversations(selectedIds);
+          const skippedIds = new Set(skipped.map((primary) => primary.conversationId));
+          const archiveIds = selectedIds.filter((item_id) => !skippedIds.has(item_id));
           const results = await Promise.allSettled(
-            selectedIds.map((item_id) => ipcBridge.sidebar.archive.invoke({ item_type: 'conversation', item_id }))
+            archiveIds.map((item_id) => ipcBridge.sidebar.archive.invoke({ item_type: 'conversation', item_id }))
           );
           const successCount = results.filter((r) => r.status === 'fulfilled').length;
           emitter.emit('chat.history.refresh');
           if (successCount > 0) {
             Message.success(t('conversation.history.batchArchiveSuccess', { count: successCount }));
-          } else {
+          } else if (archiveIds.length > 0) {
             Message.error(t('conversation.history.archiveFailed'));
           }
+          if (skipped.length > 0) showMnpPrimaryArchiveSkipped(t, skipped);
         } catch (error) {
           console.error('Failed to batch archive conversations:', error);
           Message.error(t('conversation.history.archiveFailed'));
@@ -297,18 +307,22 @@ export const useConversationActions = ({
     if (!archiveProjectTarget) return;
     setArchiveProjectLoading(true);
     try {
+      const conversationIds = archiveProjectTarget.conversations.map((c) => c.id);
+      // Fork: an MnP card's primary conversation stays until MnP hands the card over.
+      const skipped = await findMnpPrimaryConversations(conversationIds);
+      const skippedIds = new Set(skipped.map((primary) => primary.conversationId));
+      const archiveIds = conversationIds.filter((item_id) => !skippedIds.has(item_id));
       const results = await Promise.allSettled(
-        archiveProjectTarget.conversations.map((c) =>
-          ipcBridge.sidebar.archive.invoke({ item_type: 'conversation', item_id: c.id })
-        )
+        archiveIds.map((item_id) => ipcBridge.sidebar.archive.invoke({ item_type: 'conversation', item_id }))
       );
       const successCount = results.filter((r) => r.status === 'fulfilled').length;
       emitter.emit('chat.history.refresh');
       if (successCount > 0) {
         Message.success(t('conversation.history.batchArchiveSuccess', { count: successCount }));
-      } else {
+      } else if (archiveIds.length > 0) {
         Message.error(t('conversation.history.archiveFailed'));
       }
+      if (skipped.length > 0) showMnpPrimaryArchiveSkipped(t, skipped);
       setArchiveProjectTarget(null);
     } catch (error) {
       console.error('Failed to archive project:', error);
@@ -326,6 +340,12 @@ export const useConversationActions = ({
       // list on its own; the archived management page picks it up.
       setDropdownVisibleId(null);
       try {
+        // Fork: an MnP card's primary conversation stays until MnP hands the card over.
+        const [primary] = await findMnpPrimaryConversations([conversation.id]);
+        if (primary) {
+          showMnpPrimaryArchiveBlocked(t, primary);
+          return;
+        }
         await ipcBridge.sidebar.archive.invoke({ item_type: 'conversation', item_id: conversation.id });
         emitter.emit('chat.history.refresh');
         Message.success(t('conversation.history.archiveSuccess'));

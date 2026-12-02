@@ -10,24 +10,30 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
+  archiveMock,
   copyTextMock,
   emitterEmitMock,
   getMessagesMock,
   messageErrorMock,
   messageSuccessMock,
+  mnpLookupMock,
   modalConfirmMock,
+  modalWarningMock,
   navigateMock,
   removeConversationMock,
   requestPrefillMock,
   routeState,
   updateConversationMock,
 } = vi.hoisted(() => ({
+  archiveMock: vi.fn(),
   copyTextMock: vi.fn(),
   emitterEmitMock: vi.fn(),
   getMessagesMock: vi.fn(),
   messageErrorMock: vi.fn(),
   messageSuccessMock: vi.fn(),
+  mnpLookupMock: vi.fn(),
   modalConfirmMock: vi.fn(),
+  modalWarningMock: vi.fn(),
   navigateMock: vi.fn(),
   removeConversationMock: vi.fn(),
   requestPrefillMock: vi.fn(),
@@ -59,7 +65,14 @@ vi.mock('@/common', () => ({
     database: {
       getConversationMessages: { invoke: getMessagesMock },
     },
+    sidebar: {
+      archive: { invoke: archiveMock },
+    },
   },
+}));
+
+vi.mock('@/renderer/components/chat/SendBox/MindNProgressConversationLink/api', () => ({
+  mindNProgressConversationApi: { lookup: mnpLookupMock, select: vi.fn() },
 }));
 
 vi.mock('@/renderer/utils/ui/clipboard', () => ({
@@ -78,6 +91,7 @@ vi.mock('@arco-design/web-react', () => ({
   },
   Modal: {
     confirm: modalConfirmMock,
+    warning: modalWarningMock,
   },
 }));
 
@@ -318,5 +332,137 @@ describe('permanent conversation deletion', () => {
     expect(messageErrorMock).toHaveBeenCalledWith('conversation.history.deleteTimedOut');
     expect(navigateMock).not.toHaveBeenCalled();
     expect(emitterEmitMock).toHaveBeenCalledWith('chat.history.refresh');
+  });
+});
+
+/** MnP link lookup answer for a conversation on a card. */
+const mnpLink = (conversationId: string, target: Record<string, unknown>) => ({
+  conversationId,
+  exists: true,
+  target: {
+    mapId: 'map',
+    documentTitle: 'Release plan',
+    cardId: 'card',
+    cardTitle: 'Build',
+    archived: false,
+    ...target,
+  },
+  selectionAvailable: false,
+  matchingViewCount: 0,
+  localSelectionAvailable: false,
+  localViewCount: 0,
+  message: '',
+});
+
+describe('MnP primary conversation archive guard', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.useRealTimers();
+    archiveMock.mockResolvedValue(undefined);
+  });
+
+  it('stops archiving an MnP primary conversation and explains how to hand it over', async () => {
+    mnpLookupMock.mockResolvedValue(mnpLink('owner', { conversationRole: 'primary', primaryConversationId: 'owner' }));
+    const { result } = renderActions();
+
+    await act(async () => result.current.handleArchive(makeConversation('owner', 'acp')));
+
+    expect(archiveMock).not.toHaveBeenCalled();
+    expect(modalWarningMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'conversation.history.mnpPrimaryArchiveBlockedTitle',
+        content: 'conversation.history.mnpPrimaryArchiveBlocked',
+      })
+    );
+    expect(messageSuccessMock).not.toHaveBeenCalled();
+  });
+
+  it('recognizes the primary conversation from servers that send no role', async () => {
+    mnpLookupMock.mockResolvedValue(mnpLink('owner', { primaryConversationId: 'owner' }));
+    const { result } = renderActions();
+
+    await act(async () => result.current.handleArchive(makeConversation('owner', 'acp')));
+
+    expect(archiveMock).not.toHaveBeenCalled();
+    expect(modalWarningMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [
+      'an auxiliary conversation',
+      () =>
+        mnpLookupMock.mockResolvedValue(
+          mnpLink('helper', { conversationRole: 'auxiliary', primaryConversationId: 'owner' })
+        ),
+    ],
+    [
+      'an unlinked conversation',
+      () => mnpLookupMock.mockResolvedValue({ ...mnpLink('helper', {}), exists: false, target: null }),
+    ],
+    ['a conversation when MnP is unavailable', () => mnpLookupMock.mockRejectedValue(new Error('503'))],
+  ])('archives %s', async (_case, arrange) => {
+    arrange();
+    const { result } = renderActions();
+
+    await act(async () => result.current.handleArchive(makeConversation('helper', 'acp')));
+
+    expect(archiveMock).toHaveBeenCalledWith({ item_type: 'conversation', item_id: 'helper' });
+    expect(modalWarningMock).not.toHaveBeenCalled();
+    expect(messageSuccessMock).toHaveBeenCalledWith('conversation.history.archiveSuccess');
+  });
+
+  it('archives without the check when MnP does not answer', async () => {
+    vi.useFakeTimers();
+    mnpLookupMock.mockReturnValue(new Promise(() => {}));
+    const { result } = renderActions();
+
+    let archived: Promise<void> | undefined;
+    act(() => {
+      archived = result.current.handleArchive(makeConversation('helper', 'acp'));
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_999);
+    });
+    expect(archiveMock).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+      await archived;
+    });
+    expect(archiveMock).toHaveBeenCalledWith({ item_type: 'conversation', item_id: 'helper' });
+    vi.useRealTimers();
+  });
+
+  it('archives the rest of a batch and lists the primary conversations it kept', async () => {
+    mnpLookupMock.mockImplementation(async (conversationId: string) => {
+      if (conversationId === 'owner') return mnpLink('owner', { conversationRole: 'primary' });
+      if (conversationId === 'helper') return mnpLink('helper', { conversationRole: 'auxiliary' });
+      throw new Error('offline');
+    });
+    const setSelectedConversationIds = vi.fn();
+    const onBatchModeChange = vi.fn();
+    const { result } = renderHook(() =>
+      useConversationActions({
+        batchMode: true,
+        onBatchModeChange,
+        selectedConversationIds: new Set(['owner', 'helper', 'plain']),
+        setSelectedConversationIds,
+        toggleSelectedConversation: vi.fn(),
+        markAsRead: vi.fn(),
+        markManualUnread: vi.fn(),
+        clearManualUnread: vi.fn(),
+        isManualUnread: () => false,
+        visibleConversationOrderKey: '[]',
+      })
+    );
+
+    act(() => result.current.handleBatchArchive());
+    await act(async () => modalConfirmMock.mock.calls[0][0].onOk());
+
+    expect(archiveMock.mock.calls.map(([request]) => request.item_id)).toEqual(['helper', 'plain']);
+    expect(messageSuccessMock).toHaveBeenCalledWith('conversation.history.batchArchiveSuccess');
+    expect(modalWarningMock).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'conversation.history.mnpPrimaryArchiveBlockedTitle' })
+    );
+    expect(setSelectedConversationIds).toHaveBeenCalled();
   });
 });
