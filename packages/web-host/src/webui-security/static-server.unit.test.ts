@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { startStaticServer, type StaticServerHandle } from './static-server.js';
+import { startStaticServer, type StaticServerHandle } from '../static-server.js';
 
 async function mkRendererFixture(): Promise<string> {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ws-static-'));
@@ -17,7 +17,13 @@ async function mkRendererFixture(): Promise<string> {
 async function startMockBackend(
   handler: (req: http.IncomingMessage, res: http.ServerResponse) => void
 ): Promise<{ port: number; close: () => Promise<void> }> {
-  const server = http.createServer(handler);
+  const server = http.createServer((req, res) => {
+    if (req.url === '/api/auth/webui-session') {
+      res.writeHead(204).end();
+      return;
+    }
+    handler(req, res);
+  });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
   const port = (server.address() as AddressInfo).port;
   return {
@@ -29,6 +35,13 @@ async function startMockBackend(
       }),
   };
 }
+
+// Transport regression fixtures represent an authenticated same-origin browser.
+const fetch = (url: string, init?: RequestInit) =>
+  globalThis.fetch(url, {
+    ...init,
+    headers: { Origin: new URL(url).origin, Connection: 'close', ...init?.headers },
+  });
 
 describe('static-server', () => {
   let handle: StaticServerHandle | null = null;
@@ -146,17 +159,27 @@ describe('static-server', () => {
     expect(r.status).toBe(502);
   });
 
-  it('/api/* reverse-proxies to backend', async () => {
+  it('/api/* reverse-proxies to backend as a local client', async () => {
     const backend = await startMockBackend((req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ path: req.url, method: req.method }));
+      res.end(
+        JSON.stringify({
+          path: req.url,
+          method: req.method,
+          host: req.headers.host,
+          origin: req.headers.origin ?? null,
+        })
+      );
     });
     stopBackend = backend.close;
     handle = await startStaticServer({ staticDir, backendPort: backend.port, port: 0 });
-    const r = await fetch(`${handle.localUrl}/api/anything`);
+    const r = await fetch(`${handle.localUrl}/api/anything`, { method: 'POST' });
     expect(r.status).toBe(200);
-    const json = (await r.json()) as { path: string };
+    const json = (await r.json()) as { path: string; host: string; origin: string | null };
     expect(json.path).toBe('/api/anything');
+    // The Local backend rejects browser origins; the gate already checked this one.
+    expect(json.host).toBe(`127.0.0.1:${backend.port}`);
+    expect(json.origin).toBeNull();
   });
 
   it('does not expose the internal external-launch issuer through WebUI', async () => {
@@ -172,8 +195,8 @@ describe('static-server', () => {
       method: 'POST',
     });
 
-    expect(r.status).toBe(404);
-    expect(await r.json()).toEqual({ error: 'NOT_FOUND' });
+    expect(r.status).toBe(403);
+    expect(await r.json()).toEqual({ error: 'FORBIDDEN' });
     expect(backendRequests).toBe(0);
   });
 
@@ -191,8 +214,8 @@ describe('static-server', () => {
     });
     const status = await fetch(`${handle.localUrl}/api/internal/external-conversation-dispatches/operation-1`);
 
-    expect(issue.status).toBe(404);
-    expect(status.status).toBe(404);
+    expect(issue.status).toBe(403);
+    expect(status.status).toBe(403);
     expect(backendRequests).toBe(0);
   });
 
@@ -279,8 +302,10 @@ describe('static-server', () => {
     const { createHash } = await import('node:crypto');
     const net = await import('node:net');
     const httpMod = await import('node:http');
-    const backendServer = httpMod.createServer();
+    const backendServer = httpMod.createServer((_req, res) => res.writeHead(204).end());
+    let upgradeHeaders: Record<string, string | string[] | undefined> = {};
     backendServer.on('upgrade', (req, socket) => {
+      upgradeHeaders = req.headers;
       const wsKey = (req.headers['sec-websocket-key'] as string) || '';
       const accept = createHash('sha1')
         .update(wsKey + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11')
@@ -306,6 +331,7 @@ describe('static-server', () => {
         sock.write(
           'GET /ws HTTP/1.1\r\n' +
             `Host: 127.0.0.1:${publicPort}\r\n` +
+            `Origin: http://127.0.0.1:${publicPort}\r\n` +
             'Upgrade: websocket\r\n' +
             'Connection: Upgrade\r\n' +
             'Sec-WebSocket-Version: 13\r\n' +
@@ -330,6 +356,10 @@ describe('static-server', () => {
       }, 3000).unref();
     });
     expect(status).toMatch(/HTTP\/1\.1 101/i);
+    // The handshake reaches the Local backend as a local client.
+    expect(upgradeHeaders.host).toBe(`127.0.0.1:${backendPort}`);
+    expect(upgradeHeaders.origin).toBeUndefined();
+    expect(upgradeHeaders['sec-websocket-key']).toBe('dGhlIHNhbXBsZSBub25jZQ==');
   });
 
   it('/api/stt/stream WebSocket upgrade is spliced to backend and 101 is relayed', async () => {
@@ -337,7 +367,7 @@ describe('static-server', () => {
     const { createHash } = await import('node:crypto');
     const net = await import('node:net');
     const httpMod = await import('node:http');
-    const backendServer = httpMod.createServer();
+    const backendServer = httpMod.createServer((_req, res) => res.writeHead(204).end());
     backendServer.on('upgrade', (req, socket) => {
       const wsKey = (req.headers['sec-websocket-key'] as string) || '';
       const accept = createHash('sha1')
@@ -362,6 +392,7 @@ describe('static-server', () => {
         sock.write(
           'GET /api/stt/stream HTTP/1.1\r\n' +
             `Host: 127.0.0.1:${publicPort}\r\n` +
+            `Origin: http://127.0.0.1:${publicPort}\r\n` +
             'Upgrade: websocket\r\n' +
             'Connection: Upgrade\r\n' +
             'Sec-WebSocket-Version: 13\r\n' +
@@ -392,7 +423,7 @@ describe('static-server', () => {
     const { createHash } = await import('node:crypto');
     const net = await import('node:net');
     const httpMod = await import('node:http');
-    const backendServer = httpMod.createServer();
+    const backendServer = httpMod.createServer((_req, res) => res.writeHead(204).end());
     backendServer.on('upgrade', (req, socket) => {
       const wsKey = (req.headers['sec-websocket-key'] as string) || '';
       const accept = createHash('sha1')
@@ -417,6 +448,7 @@ describe('static-server', () => {
         sock.write(
           'GET /api/stt/stream?lang=en&model=default HTTP/1.1\r\n' +
             `Host: 127.0.0.1:${publicPort}\r\n` +
+            `Origin: http://127.0.0.1:${publicPort}\r\n` +
             'Upgrade: websocket\r\n' +
             'Connection: Upgrade\r\n' +
             'Sec-WebSocket-Version: 13\r\n' +
@@ -477,6 +509,7 @@ describe('static-server', () => {
           method: 'POST',
           path: '/api/fs/upload',
           headers: {
+            Origin: handle.localUrl,
             'content-type': 'application/octet-stream',
             'content-length': BODY_LEN,
           },

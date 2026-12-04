@@ -9,6 +9,9 @@
     "choiceRequired": "Требуется выбор пользователя",
     "unreadFailure": "Непрочитанная ошибка",
     "dismiss": "Убрать уведомление",
+    "restore": "Снова включить уведомление",
+    "restoreUnavailable": "Это уведомление нельзя снова включить. Возможно, уже активно более новое уведомление с тем же содержанием.",
+    "restoreFailed": "Не удалось снова включить уведомление. Повторите попытку.",
     "questionPending": "Получение вопроса…"
   },
   "welcome": {
@@ -119,6 +122,9 @@
     "permanentDelete": "Удалить навсегда",
     "archiveSuccess": "Архивировано",
     "archiveFailed": "Не удалось архивировать",
+    "mnpPrimaryArchiveBlockedTitle": "Нельзя архивировать ответственный разговор карточки MnP",
+    "mnpPrimaryArchiveBlocked": "Этот разговор — ответственный разговор карточки «{{card}}» в документе MnP «{{document}}». Сначала назначьте в MnP другой ответственный разговор, затем архивируйте.",
+    "mnpPrimaryArchiveSkipped": "Не заархивировано разговоров, ответственных за карточки MnP: {{count}}. Смените ответственный разговор в MnP и повторите архивацию.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -603,7 +609,16 @@
     "output": "Вывод",
     "thought": "Размышление",
     "cachedRead": "Чтение кэша",
-    "cachedWrite": "Запись кэша"
+    "cachedWrite": "Запись кэша",
+    "actions": "Использование и сжатие контекста",
+    "compactNow": "Сжать сейчас",
+    "compactRunning": "Сжатие разговора",
+    "compactComplete": "Сжатие завершено",
+    "compactWaiting": "Сжатие завершено · ожидание обновления использования",
+    "compactUnconfirmed": "Не удалось подтвердить сжатие. Проверьте ответ в разговоре.",
+    "compactFailed": "Не удалось обработать запрос на сжатие. Повторите попытку.",
+    "compactBusy": "Сжатие доступно после завершения работы ИИ.",
+    "compactHint": "Создать сводку разговора, чтобы уменьшить контекст следующего запроса."
   },
   "skill_generator": {
     "title": "Создать навык/правило",
@@ -839,6 +854,11 @@
     "greeting": "Здравствуйте! Расскажите, что нужно, и я начну."
   },
   "crossSession": {
+    "mainMachine": "Основная",
+    "subMachine": "Дополнительная",
+    "remoteMachine": "Удалённый компьютер",
+    "openInWeb": "Открыть разговор в браузере",
+    "remoteAddressUnavailable": "Веб-адрес компьютера отправителя недоступен",
     "mentionAgain": "Упомянуть беседу {{name}} в поле ввода",
     "mentionAgainHint": "Нажмите, чтобы упомянуть эту беседу в поле ввода",
     "mentionUnavailable": "Эту беседу больше нельзя упомянуть.",

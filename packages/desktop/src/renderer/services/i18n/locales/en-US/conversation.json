@@ -9,6 +9,9 @@
     "choiceRequired": "User choice needed",
     "unreadFailure": "Unread error",
     "dismiss": "Dismiss notification",
+    "restore": "Turn notification back on",
+    "restoreUnavailable": "This notification can't be turned back on. A newer identical question may already be active.",
+    "restoreFailed": "Couldn't turn the notification back on. Try again.",
     "questionPending": "Receiving the question…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "Delete permanently",
     "archiveSuccess": "Archived",
     "archiveFailed": "Archive failed",
+    "mnpPrimaryArchiveBlockedTitle": "Can't archive an MnP card's primary conversation",
+    "mnpPrimaryArchiveBlocked": "This is the primary conversation of the \"{{card}}\" card in the MnP document \"{{document}}\". Change the card's primary conversation in MnP, then archive it.",
+    "mnpPrimaryArchiveSkipped": "{{count}} primary conversation(s) of MnP cards were not archived. Change the primary conversation in MnP, then archive them again.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -595,7 +601,16 @@
     "output": "Output",
     "thought": "Thinking",
     "cachedRead": "Cache read",
-    "cachedWrite": "Cache write"
+    "cachedWrite": "Cache write",
+    "actions": "Context usage and compaction",
+    "compactNow": "Compact now",
+    "compactRunning": "Compacting conversation",
+    "compactComplete": "Compaction complete",
+    "compactWaiting": "Compaction complete · awaiting usage update",
+    "compactUnconfirmed": "Compaction could not be confirmed. Check the conversation response.",
+    "compactFailed": "Could not process the compaction request. Please try again.",
+    "compactBusy": "Compaction is available when the AI finishes working.",
+    "compactHint": "Summarize the conversation to reduce context for the next request."
   },
   "skill_generator": {
     "title": "Generate Skill/Rule",
@@ -823,6 +838,11 @@
     "greeting": "Hi! Tell me what you need and I'll get started."
   },
   "crossSession": {
+    "mainMachine": "Main",
+    "subMachine": "Sub",
+    "remoteMachine": "Remote machine",
+    "openInWeb": "Open conversation in browser",
+    "remoteAddressUnavailable": "The sender machine’s web address is unavailable",
     "mentionAgain": "Mention conversation {{name}} in the message box",
     "mentionAgainHint": "Click to mention this conversation in the message box",
     "mentionUnavailable": "That conversation can no longer be mentioned.",

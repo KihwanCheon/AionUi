@@ -9,6 +9,9 @@
     "choiceRequired": "需要使用者選擇",
     "unreadFailure": "未讀錯誤",
     "dismiss": "清除通知",
+    "restore": "重新開啟通知",
+    "restoreUnavailable": "無法重新開啟此通知。可能已有內容相同的較新通知處於開啟狀態。",
+    "restoreFailed": "未能重新開啟通知，請再試一次。",
     "questionPending": "正在接收問題…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "永久刪除",
     "archiveSuccess": "已封存",
     "archiveFailed": "封存失敗",
+    "mnpPrimaryArchiveBlockedTitle": "無法封存 MnP 卡片的負責對話",
+    "mnpPrimaryArchiveBlocked": "此對話是 MnP 文件「{{document}}」中「{{card}}」卡片的負責對話。請先在 MnP 將負責對話變更為其他對話，再進行封存。",
+    "mnpPrimaryArchiveSkipped": "有 {{count}} 個 MnP 卡片的負責對話未封存。請先在 MnP 變更負責對話，再重新封存。",
     "batchArchive": "批次歸檔",
     "batchArchiveConfirm": "確定歸檔已選的 {{count}} 個話題嗎？歸檔後可在設定的歸檔頁恢復或刪除。",
     "batchArchiveSuccess": "已歸檔 {{count}} 個話題",
@@ -595,7 +601,16 @@
     "output": "輸出",
     "thought": "思考",
     "cachedRead": "快取讀取",
-    "cachedWrite": "快取寫入"
+    "cachedWrite": "快取寫入",
+    "actions": "上下文用量與壓縮",
+    "compactNow": "立即壓縮",
+    "compactRunning": "正在壓縮對話",
+    "compactComplete": "壓縮完成",
+    "compactWaiting": "壓縮完成 · 等待用量更新",
+    "compactUnconfirmed": "無法確認壓縮完成，請查看對話回覆。",
+    "compactFailed": "無法處理壓縮請求，請重試。",
+    "compactBusy": "AI 完成目前工作後即可壓縮。",
+    "compactHint": "摘要對話，減少下次請求的上下文。"
   },
   "skill_generator": {
     "title": "Generate Skill/Rule",
@@ -823,6 +838,11 @@
     "greeting": "你好！說說你的需求，我這就開始。"
   },
   "crossSession": {
+    "mainMachine": "主機",
+    "subMachine": "子機",
+    "remoteMachine": "遠端裝置",
+    "openInWeb": "在瀏覽器中開啟對話",
+    "remoteAddressUnavailable": "無法取得傳送方裝置的網頁位址",
     "mentionAgain": "在輸入框中提及對話 {{name}}",
     "mentionAgainHint": "點擊以在輸入框中提及此對話",
     "mentionUnavailable": "該對話已無法提及",

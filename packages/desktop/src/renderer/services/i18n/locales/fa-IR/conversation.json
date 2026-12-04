@@ -9,6 +9,9 @@
     "choiceRequired": "انتخاب کاربر لازم است",
     "unreadFailure": "خطای خوانده‌نشده",
     "dismiss": "حذف اعلان",
+    "restore": "روشن کردن دوباره اعلان",
+    "restoreUnavailable": "این اعلان را نمی‌توان دوباره روشن کرد. ممکن است اعلان جدیدتری با همین محتوا از قبل فعال باشد.",
+    "restoreFailed": "روشن کردن دوباره اعلان انجام نشد. دوباره تلاش کنید.",
     "questionPending": "در حال دریافت پرسش…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "حذف دائمی",
     "archiveSuccess": "بایگانی شد",
     "archiveFailed": "بایگانی ناموفق بود",
+    "mnpPrimaryArchiveBlockedTitle": "گفتگوی مسئول کارت MnP قابل بایگانی نیست",
+    "mnpPrimaryArchiveBlocked": "این گفتگو، گفتگوی مسئول کارت «{{card}}» در سند MnP «{{document}}» است. ابتدا در MnP گفتگوی مسئول را به گفتگوی دیگری تغییر دهید، سپس آن را بایگانی کنید.",
+    "mnpPrimaryArchiveSkipped": "{{count}} گفتگوی مسئول کارت‌های MnP بایگانی نشد. در MnP گفتگوی مسئول را تغییر دهید و دوباره بایگانی کنید.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -595,7 +601,16 @@
     "output": "خروجی",
     "thought": "تفکر",
     "cachedRead": "خواندن حافظه پنهان",
-    "cachedWrite": "نوشتن حافظه پنهان"
+    "cachedWrite": "نوشتن حافظه پنهان",
+    "actions": "مصرف و فشرده‌سازی زمینه",
+    "compactNow": "اکنون فشرده کن",
+    "compactRunning": "در حال فشرده‌سازی گفتگو",
+    "compactComplete": "فشرده‌سازی کامل شد",
+    "compactWaiting": "فشرده‌سازی کامل شد · در انتظار به‌روزرسانی مصرف",
+    "compactUnconfirmed": "تکمیل فشرده‌سازی تأیید نشد. پاسخ گفتگو را بررسی کنید.",
+    "compactFailed": "درخواست فشرده‌سازی پردازش نشد. دوباره تلاش کنید.",
+    "compactBusy": "پس از پایان کار هوش مصنوعی می‌توانید گفتگو را فشرده کنید.",
+    "compactHint": "برای کاهش زمینه درخواست بعدی، گفتگو را خلاصه کنید."
   },
   "skill_generator": {
     "title": "ساخت مهارت/قانون",
@@ -823,6 +838,11 @@
     "greeting": "سلام! بگویید چه نیاز دارید تا شروع کنم."
   },
   "crossSession": {
+    "mainMachine": "اصلی",
+    "subMachine": "فرعی",
+    "remoteMachine": "دستگاه راه دور",
+    "openInWeb": "باز کردن گفتگو در مرورگر",
+    "remoteAddressUnavailable": "نشانی وب دستگاه فرستنده در دسترس نیست",
     "mentionAgain": "اشاره به گفتگوی {{name}} در کادر پیام",
     "mentionAgainHint": "برای اشاره به این گفتگو در کادر پیام کلیک کنید",
     "mentionUnavailable": "دیگر نمی‌توان به آن گفتگو اشاره کرد.",

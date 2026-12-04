@@ -9,6 +9,9 @@
     "choiceRequired": "ユーザーの選択が必要",
     "unreadFailure": "未確認のエラー",
     "dismiss": "通知を解除",
+    "restore": "通知を再度オンにする",
+    "restoreUnavailable": "この通知は再度オンにできません。同じ内容の新しい通知がすでにオンになっている可能性があります。",
+    "restoreFailed": "通知を再度オンにできませんでした。もう一度お試しください。",
     "questionPending": "質問を受信中…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "完全に削除",
     "archiveSuccess": "アーカイブしました",
     "archiveFailed": "アーカイブに失敗しました",
+    "mnpPrimaryArchiveBlockedTitle": "MnP カードの担当会話はアーカイブできません",
+    "mnpPrimaryArchiveBlocked": "この会話は MnP ドキュメント「{{document}}」の「{{card}}」カードの担当会話です。MnP で担当会話を別の会話に変更してからアーカイブしてください。",
+    "mnpPrimaryArchiveSkipped": "MnP カードの担当会話 {{count}} 件はアーカイブしませんでした。MnP で担当会話を変更してから、もう一度アーカイブしてください。",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -595,7 +601,16 @@
     "output": "出力",
     "thought": "思考",
     "cachedRead": "キャッシュ読み取り",
-    "cachedWrite": "キャッシュ書き込み"
+    "cachedWrite": "キャッシュ書き込み",
+    "actions": "コンテキスト使用量と圧縮",
+    "compactNow": "今すぐ圧縮",
+    "compactRunning": "会話を圧縮中",
+    "compactComplete": "圧縮完了",
+    "compactWaiting": "圧縮完了 · 使用量の更新待ち",
+    "compactUnconfirmed": "圧縮の完了を確認できませんでした。会話の応答を確認してください。",
+    "compactFailed": "圧縮リクエストを処理できませんでした。もう一度お試しください。",
+    "compactBusy": "AI の作業が終わると圧縮できます。",
+    "compactHint": "会話を要約し、次のリクエストのコンテキストを減らします。"
   },
   "skill_generator": {
     "title": "Generate Skill/Rule",
@@ -823,6 +838,11 @@
     "greeting": "こんにちは！ご要望を教えてください。すぐに取りかかります。"
   },
   "crossSession": {
+    "mainMachine": "メイン",
+    "subMachine": "サブ",
+    "remoteMachine": "リモート端末",
+    "openInWeb": "ブラウザーで会話を開く",
+    "remoteAddressUnavailable": "送信元端末のウェブアドレスを確認できません",
     "mentionAgain": "入力欄で会話 {{name}} にメンション",
     "mentionAgainHint": "クリックしてこの会話を入力欄でメンション",
     "mentionUnavailable": "この会話はメンションできなくなりました",

@@ -9,6 +9,9 @@
     "choiceRequired": "사용자 선택 필요",
     "unreadFailure": "미확인 오류",
     "dismiss": "알림 해제",
+    "restore": "알림 다시 켜기",
+    "restoreUnavailable": "이 알림은 다시 켤 수 없습니다. 같은 내용의 새 알림이 이미 켜져 있을 수 있습니다.",
+    "restoreFailed": "알림을 다시 켜지 못했습니다. 다시 시도해 주세요.",
     "questionPending": "질문을 수신 중입니다."
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "영구 삭제",
     "archiveSuccess": "보관됨",
     "archiveFailed": "보관 실패",
+    "mnpPrimaryArchiveBlockedTitle": "MnP 담당 대화는 보관할 수 없습니다",
+    "mnpPrimaryArchiveBlocked": "이 대화는 MnP '{{document}}' 문서의 '{{card}}' 카드 담당 대화입니다. MnP에서 담당 대화를 다른 대화로 변경한 뒤 보관해 주세요.",
+    "mnpPrimaryArchiveSkipped": "MnP 카드의 담당 대화 {{count}}개는 보관하지 않았습니다. MnP에서 담당 대화를 변경한 뒤 다시 보관해 주세요.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -595,7 +601,16 @@
     "output": "출력",
     "thought": "사고",
     "cachedRead": "캐시 읽기",
-    "cachedWrite": "캐시 쓰기"
+    "cachedWrite": "캐시 쓰기",
+    "actions": "컨텍스트 사용량 및 압축",
+    "compactNow": "지금 압축",
+    "compactRunning": "대화 압축 중",
+    "compactComplete": "압축 완료",
+    "compactWaiting": "압축 완료 · 사용량 갱신 대기",
+    "compactUnconfirmed": "압축 완료를 확인하지 못했습니다. 대화 응답을 확인해주세요.",
+    "compactFailed": "압축 요청을 처리하지 못했습니다. 다시 시도해주세요.",
+    "compactBusy": "AI 작업이 끝나면 압축할 수 있습니다.",
+    "compactHint": "대화를 요약해 다음 요청의 컨텍스트를 줄입니다."
   },
   "skill_generator": {
     "title": "스킬/규칙 생성",
@@ -823,6 +838,11 @@
     "greeting": "안녕하세요! 필요한 것을 말씀해 주시면 바로 시작하겠습니다."
   },
   "crossSession": {
+    "mainMachine": "메인",
+    "subMachine": "서브",
+    "remoteMachine": "원격 머신",
+    "openInWeb": "웹에서 대화 열기",
+    "remoteAddressUnavailable": "발신 머신의 웹 주소를 확인할 수 없습니다",
     "mentionAgain": "입력창에서 대화 {{name}} 멘션",
     "mentionAgainHint": "클릭하여 이 대화를 입력창에서 멘션",
     "mentionUnavailable": "해당 대화는 더 이상 멘션할 수 없습니다",

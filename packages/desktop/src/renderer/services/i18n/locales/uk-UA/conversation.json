@@ -9,6 +9,9 @@
     "choiceRequired": "Потрібен вибір користувача",
     "unreadFailure": "Непрочитана помилка",
     "dismiss": "Прибрати сповіщення",
+    "restore": "Знову увімкнути сповіщення",
+    "restoreUnavailable": "Це сповіщення не можна знову увімкнути. Можливо, вже активне новіше сповіщення з тим самим змістом.",
+    "restoreFailed": "Не вдалося знову увімкнути сповіщення. Спробуйте ще раз.",
     "questionPending": "Отримання запитання…"
   },
   "welcome": {
@@ -119,6 +122,9 @@
     "permanentDelete": "Видалити назавжди",
     "archiveSuccess": "Заархівовано",
     "archiveFailed": "Не вдалося заархівувати",
+    "mnpPrimaryArchiveBlockedTitle": "Не можна архівувати відповідальну розмову картки MnP",
+    "mnpPrimaryArchiveBlocked": "Ця розмова — відповідальна розмова картки «{{card}}» у документі MnP «{{document}}». Спочатку призначте в MnP іншу відповідальну розмову, а потім архівуйте.",
+    "mnpPrimaryArchiveSkipped": "Не заархівовано розмов, відповідальних за картки MnP: {{count}}. Змініть відповідальну розмову в MnP і повторіть архівування.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -603,7 +609,16 @@
     "output": "Вивід",
     "thought": "Міркування",
     "cachedRead": "Читання кешу",
-    "cachedWrite": "Запис кешу"
+    "cachedWrite": "Запис кешу",
+    "actions": "Використання та стиснення контексту",
+    "compactNow": "Стиснути зараз",
+    "compactRunning": "Стиснення розмови",
+    "compactComplete": "Стиснення завершено",
+    "compactWaiting": "Стиснення завершено · очікування оновлення використання",
+    "compactUnconfirmed": "Не вдалося підтвердити стиснення. Перевірте відповідь у розмові.",
+    "compactFailed": "Не вдалося обробити запит на стиснення. Спробуйте ще раз.",
+    "compactBusy": "Стиснення доступне після завершення роботи ШІ.",
+    "compactHint": "Створити підсумок розмови, щоб зменшити контекст наступного запиту."
   },
   "skill_generator": {
     "title": "Створити Навичку/Правило",
@@ -839,6 +854,11 @@
     "greeting": "Вітаю! Розкажіть, що потрібно, і я почну."
   },
   "crossSession": {
+    "mainMachine": "Основна",
+    "subMachine": "Додаткова",
+    "remoteMachine": "Віддалений комп’ютер",
+    "openInWeb": "Відкрити розмову в браузері",
+    "remoteAddressUnavailable": "Вебадреса комп’ютера відправника недоступна",
     "mentionAgain": "Згадати розмову {{name}} у полі введення",
     "mentionAgainHint": "Натисніть, щоб згадати цю розмову у полі введення",
     "mentionUnavailable": "Цю розмову більше не можна згадати.",

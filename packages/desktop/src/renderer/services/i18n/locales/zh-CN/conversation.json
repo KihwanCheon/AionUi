@@ -9,6 +9,9 @@
     "choiceRequired": "需要用户选择",
     "unreadFailure": "未读错误",
     "dismiss": "清除通知",
+    "restore": "重新开启通知",
+    "restoreUnavailable": "无法重新开启此通知。可能已有内容相同的较新通知处于开启状态。",
+    "restoreFailed": "未能重新开启通知，请重试。",
     "questionPending": "正在接收问题…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "永久删除",
     "archiveSuccess": "已归档",
     "archiveFailed": "归档失败",
+    "mnpPrimaryArchiveBlockedTitle": "无法归档 MnP 卡片的负责对话",
+    "mnpPrimaryArchiveBlocked": "此对话是 MnP 文档「{{document}}」中「{{card}}」卡片的负责对话。请先在 MnP 中将负责对话更换为其他对话，然后再归档。",
+    "mnpPrimaryArchiveSkipped": "{{count}} 个 MnP 卡片的负责对话未归档。请先在 MnP 中更换负责对话，然后再次归档。",
     "batchArchive": "批量归档",
     "batchArchiveConfirm": "确定归档已选的 {{count}} 个话题吗？归档后可在设置的归档页恢复或删除。",
     "batchArchiveSuccess": "已归档 {{count}} 个话题",
@@ -595,7 +601,16 @@
     "output": "输出",
     "thought": "思考",
     "cachedRead": "缓存读",
-    "cachedWrite": "缓存写"
+    "cachedWrite": "缓存写",
+    "actions": "上下文用量与压缩",
+    "compactNow": "立即压缩",
+    "compactRunning": "正在压缩对话",
+    "compactComplete": "压缩完成",
+    "compactWaiting": "压缩完成 · 等待用量更新",
+    "compactUnconfirmed": "无法确认压缩完成，请查看对话回复。",
+    "compactFailed": "无法处理压缩请求，请重试。",
+    "compactBusy": "AI 完成当前工作后即可压缩。",
+    "compactHint": "总结对话，减少下次请求的上下文。"
   },
   "skill_generator": {
     "title": "生成 Skill/规则",
@@ -823,6 +838,11 @@
     "greeting": "你好！说说你的需求，我这就开始。"
   },
   "crossSession": {
+    "mainMachine": "主机",
+    "subMachine": "子机",
+    "remoteMachine": "远程设备",
+    "openInWeb": "在浏览器中打开对话",
+    "remoteAddressUnavailable": "无法获取发送方设备的网页地址",
     "mentionAgain": "在输入框中提及会话 {{name}}",
     "mentionAgainHint": "点击以在输入框中提及此会话",
     "mentionUnavailable": "该会话已无法提及",

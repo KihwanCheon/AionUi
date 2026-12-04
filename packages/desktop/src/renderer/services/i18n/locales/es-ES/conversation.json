@@ -9,6 +9,9 @@
     "choiceRequired": "Se requiere una elección",
     "unreadFailure": "Error no leído",
     "dismiss": "Descartar notificación",
+    "restore": "Volver a activar la notificación",
+    "restoreUnavailable": "No se puede volver a activar esta notificación. Puede que ya haya una notificación más reciente con el mismo contenido activa.",
+    "restoreFailed": "No se pudo volver a activar la notificación. Inténtalo de nuevo.",
     "questionPending": "Recibiendo la pregunta…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "Eliminar permanentemente",
     "archiveSuccess": "Archivado",
     "archiveFailed": "Error al archivar",
+    "mnpPrimaryArchiveBlockedTitle": "No se puede archivar la conversación responsable de una tarjeta de MnP",
+    "mnpPrimaryArchiveBlocked": "Esta es la conversación responsable de la tarjeta \"{{card}}\" del documento de MnP \"{{document}}\". Cambia la conversación responsable en MnP y luego archívala.",
+    "mnpPrimaryArchiveSkipped": "No se archivaron {{count}} conversaciones responsables de tarjetas de MnP. Cambia la conversación responsable en MnP y vuelve a archivarlas.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -596,7 +602,16 @@
     "output": "Salida",
     "thought": "Razonamiento",
     "cachedRead": "Lectura de caché",
-    "cachedWrite": "Escritura de caché"
+    "cachedWrite": "Escritura de caché",
+    "actions": "Uso y compactación del contexto",
+    "compactNow": "Compactar ahora",
+    "compactRunning": "Compactando conversación",
+    "compactComplete": "Compactación completada",
+    "compactWaiting": "Compactación completada · esperando actualización del uso",
+    "compactUnconfirmed": "No se pudo confirmar la compactación. Revisa la respuesta en la conversación.",
+    "compactFailed": "No se pudo procesar la solicitud de compactación. Inténtalo de nuevo.",
+    "compactBusy": "La compactación estará disponible cuando la IA termine de trabajar.",
+    "compactHint": "Resume la conversación para reducir el contexto de la siguiente solicitud."
   },
   "skill_generator": {
     "title": "Generar habilidad/regla",
@@ -824,6 +839,11 @@
     "greeting": "¡Hola! Dime qué necesitas y empiezo enseguida."
   },
   "crossSession": {
+    "mainMachine": "Principal",
+    "subMachine": "Secundaria",
+    "remoteMachine": "Máquina remota",
+    "openInWeb": "Abrir conversación en el navegador",
+    "remoteAddressUnavailable": "La dirección web de la máquina remitente no está disponible",
     "mentionAgain": "Mencionar la conversación {{name}} en el cuadro de mensaje",
     "mentionAgainHint": "Haz clic para mencionar esta conversación en el cuadro de mensaje",
     "mentionUnavailable": "Esa conversación ya no se puede mencionar.",

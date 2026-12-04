@@ -9,6 +9,9 @@
     "choiceRequired": "Choix utilisateur requis",
     "unreadFailure": "Erreur non lue",
     "dismiss": "Fermer la notification",
+    "restore": "Réactiver la notification",
+    "restoreUnavailable": "Impossible de réactiver cette notification. Une notification plus récente au contenu identique est peut-être déjà active.",
+    "restoreFailed": "Impossible de réactiver la notification. Réessayez.",
     "questionPending": "Réception de la question…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "Supprimer définitivement",
     "archiveSuccess": "Archivé",
     "archiveFailed": "Échec de l'archivage",
+    "mnpPrimaryArchiveBlockedTitle": "Impossible d'archiver la conversation responsable d'une carte MnP",
+    "mnpPrimaryArchiveBlocked": "Cette conversation est la conversation responsable de la carte « {{card}} » du document MnP « {{document}} ». Changez la conversation responsable dans MnP, puis archivez-la.",
+    "mnpPrimaryArchiveSkipped": "{{count}} conversation(s) responsable(s) de cartes MnP n'ont pas été archivées. Changez la conversation responsable dans MnP, puis archivez-les à nouveau.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -595,7 +601,16 @@
     "output": "Sortie",
     "thought": "Réflexion",
     "cachedRead": "Lecture du cache",
-    "cachedWrite": "Écriture du cache"
+    "cachedWrite": "Écriture du cache",
+    "actions": "Utilisation et compression du contexte",
+    "compactNow": "Compresser maintenant",
+    "compactRunning": "Compression de la conversation",
+    "compactComplete": "Compression terminée",
+    "compactWaiting": "Compression terminée · mise à jour de l’utilisation en attente",
+    "compactUnconfirmed": "La compression n’a pas pu être confirmée. Vérifiez la réponse dans la conversation.",
+    "compactFailed": "La demande de compression n’a pas pu être traitée. Réessayez.",
+    "compactBusy": "La compression est disponible lorsque l’IA a terminé son travail.",
+    "compactHint": "Résumer la conversation pour réduire le contexte de la prochaine requête."
   },
   "skill_generator": {
     "title": "Générer une compétence/règle",
@@ -823,6 +838,11 @@
     "greeting": "Bonjour ! Dites-moi ce dont vous avez besoin et je commence."
   },
   "crossSession": {
+    "mainMachine": "Principale",
+    "subMachine": "Secondaire",
+    "remoteMachine": "Machine distante",
+    "openInWeb": "Ouvrir la conversation dans le navigateur",
+    "remoteAddressUnavailable": "L’adresse web de la machine expéditrice est indisponible",
     "mentionAgain": "Mentionner la conversation {{name}} dans la zone de saisie",
     "mentionAgainHint": "Cliquez pour mentionner cette conversation dans la zone de saisie",
     "mentionUnavailable": "Cette conversation ne peut plus être mentionnée.",

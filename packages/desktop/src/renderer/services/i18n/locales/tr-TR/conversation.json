@@ -9,6 +9,9 @@
     "choiceRequired": "Kullanıcı seçimi gerekli",
     "unreadFailure": "Okunmamış hata",
     "dismiss": "Bildirimi kaldır",
+    "restore": "Bildirimi yeniden aç",
+    "restoreUnavailable": "Bu bildirim yeniden açılamaz. Aynı içerikli daha yeni bir bildirim zaten etkin olabilir.",
+    "restoreFailed": "Bildirim yeniden açılamadı. Lütfen tekrar deneyin.",
     "questionPending": "Soru alınıyor…"
   },
   "welcome": {
@@ -115,6 +118,9 @@
     "permanentDelete": "Kalıcı olarak sil",
     "archiveSuccess": "Arşivlendi",
     "archiveFailed": "Arşivleme başarısız",
+    "mnpPrimaryArchiveBlockedTitle": "MnP kartının sorumlu konuşması arşivlenemez",
+    "mnpPrimaryArchiveBlocked": "Bu konuşma, \"{{document}}\" MnP belgesindeki \"{{card}}\" kartının sorumlu konuşmasıdır. Önce MnP'de sorumlu konuşmayı başka bir konuşmayla değiştirin, ardından arşivleyin.",
+    "mnpPrimaryArchiveSkipped": "MnP kartlarının sorumlu konuşması olan {{count}} konuşma arşivlenmedi. MnP'de sorumlu konuşmayı değiştirdikten sonra yeniden arşivleyin.",
     "batchArchive": "Batch archive",
     "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
     "batchArchiveSuccess": "Archived {{count}} topics",
@@ -580,7 +586,16 @@
     "output": "Çıktı",
     "thought": "Düşünme",
     "cachedRead": "Önbellek okuma",
-    "cachedWrite": "Önbellek yazma"
+    "cachedWrite": "Önbellek yazma",
+    "actions": "Bağlam kullanımı ve sıkıştırma",
+    "compactNow": "Şimdi sıkıştır",
+    "compactRunning": "Konuşma sıkıştırılıyor",
+    "compactComplete": "Sıkıştırma tamamlandı",
+    "compactWaiting": "Sıkıştırma tamamlandı · kullanım güncellemesi bekleniyor",
+    "compactUnconfirmed": "Sıkıştırma doğrulanamadı. Konuşmadaki yanıtı kontrol edin.",
+    "compactFailed": "Sıkıştırma isteği işlenemedi. Lütfen tekrar deneyin.",
+    "compactBusy": "AI çalışmasını bitirdiğinde sıkıştırma kullanılabilir.",
+    "compactHint": "Sonraki isteğin bağlamını azaltmak için konuşmayı özetleyin."
   },
   "skill_generator": {
     "title": "Yetenek/Kural Oluştur",
@@ -825,6 +840,11 @@
     "greeting": "Merhaba! Ne istediğinizi söyleyin, hemen başlayayım."
   },
   "crossSession": {
+    "mainMachine": "Ana",
+    "subMachine": "Alt",
+    "remoteMachine": "Uzak makine",
+    "openInWeb": "Sohbeti tarayıcıda aç",
+    "remoteAddressUnavailable": "Gönderen makinenin web adresi kullanılamıyor",
     "mentionAgain": "{{name}} sohbetini mesaj alanında an",
     "mentionAgainHint": "Bu sohbeti mesaj alanında anmak için tıklayın",
     "mentionUnavailable": "Bu sohbet artık anılamıyor.",
