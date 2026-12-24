@@ -23,6 +23,7 @@
     "webui:prod:remote": "cross-env NODE_ENV=production tsx scripts/webui.ts --remote",
     "resetpass": "tsx scripts/resetpass.ts",
     "package": "electron-vite build --config packages/desktop/electron.vite.config.ts",
+    "package:win:local": "electron-builder --config packages/desktop/electron-builder.yml --win dir --x64 --publish never --config.productName=\"AionUi Local\" --config.extraMetadata.productName=\"AionUi Local\" --config.executableName=AionUiLocal --config.directories.output=dist/local",
     "make": "electron-vite build --config packages/desktop/electron.vite.config.ts",
     "dist": "node scripts/build-with-builder.js",
     "dist:mac": "node scripts/build-with-builder.js auto --mac",

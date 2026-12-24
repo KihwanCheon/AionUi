@@ -25,6 +25,7 @@ import {
   recordAutoUpdateStatus,
 } from './autoUpdateDiagnostics';
 import { buildCdnFeedOptions } from './updateFeed';
+import { getDistributionPolicy } from '../startup/distributionPolicy';
 
 const FORCE_DEV_AUTO_UPDATE_ENV = 'AIONUI_FORCE_DEV_AUTO_UPDATE';
 const DEBUG_AUTO_UPDATE_CURRENT_VERSION_ENV = 'AIONUI_DEBUG_AUTO_UPDATE_CURRENT_VERSION';
@@ -674,6 +675,8 @@ class AutoUpdaterService extends EventEmitter {
     data: AutoUpdateReadyResult;
     error?: string;
   }> {
+    if (!getDistributionPolicy(app).allowAutoUpdate) return { success: true, data: { ready: false } };
+
     try {
       if (!this._isInitialized) {
         throw new Error('AutoUpdaterService not initialized');

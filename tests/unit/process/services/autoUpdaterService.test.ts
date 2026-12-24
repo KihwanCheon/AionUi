@@ -34,6 +34,7 @@ const nativeAutoUpdaterMock = vi.hoisted(() => ({
 }));
 
 const appMock = vi.hoisted(() => ({
+  name: 'AionUi',
   isPackaged: false,
   getVersion: vi.fn(() => '2.1.13'),
   getPath: vi.fn(() => '/tmp/aionui-test'),
@@ -89,6 +90,7 @@ describe('AutoUpdaterService', () => {
     autoUpdaterMock.channel = undefined;
     appMock.getPath.mockImplementation(() => '/tmp/aionui-test');
     delete (autoUpdaterMock as { updateInfoAndProvider?: unknown }).updateInfoAndProvider;
+    appMock.name = 'AionUi';
     appMock.isPackaged = false;
     delete process.env.AIONUI_FORCE_DEV_AUTO_UPDATE;
     delete process.env.AIONUI_DEBUG_AUTO_UPDATE_CURRENT_VERSION;
@@ -104,6 +106,20 @@ describe('AutoUpdaterService', () => {
     vi.clearAllTimers();
     vi.useRealTimers();
     setPlatform(originalPlatform);
+  });
+
+  // Local release > Restore a downloaded update
+  // Opening the desktop must not activate the standard update channel.
+  // Source: AC-AION-LOCAL-5
+  it('reports no pending update in the local build without contacting the update feed', async () => {
+    appMock.isPackaged = true;
+    appMock.name = 'AionUi Local';
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    await expect(autoUpdaterService.restoreDownloadedUpdateIfAvailable()).resolves.toEqual({
+      success: true,
+      data: { ready: false },
+    });
+    expect(autoUpdaterMock.checkForUpdates).not.toHaveBeenCalled();
   });
 
   it('does not use the stable CDN updater when prerelease manual mode is enabled', async () => {
